@@ -1,5 +1,5 @@
 // 仅缓存管理员版的加密网页包和界面资源，不缓存任何学习记录或凭证。
-const prefix='owner-vault:'+self.registration.scope+':',version=prefix+'1';
+const prefix='owner-vault:'+self.registration.scope+':',version=prefix+'2';
 const urls=['index.html','entry.js','app.bin','admin.html','assets/css/owner-admin.css','assets/js/owner-admin.js','assets/js/owner-vault-bridge.js'].map(x=>new URL(x,self.registration.scope).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   await self.skipWaiting();
