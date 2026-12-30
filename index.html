@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#f4f6fc">
+<link rel="icon" href="data:,">
+<title>我的专属工作台</title>
+<style id="lockStyles">
+*{box-sizing:border-box}
+body{margin:0;background:#efeefb;color:#202440;font:15px/1.7 "Microsoft YaHei UI",system-ui,sans-serif}
+main{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(ellipse at 92% 8%,#d9d4ff80,transparent 60%),linear-gradient(150deg,#eeecff,#f9f9fd 52%,#e8efff)}
+article{width:min(100%,480px);padding:clamp(24px,6vw,38px);background:white;border:1px solid #e1e4f0;border-radius:28px;box-shadow:0 22px 50px -20px #26245833}
+.mark{background:linear-gradient(145deg,#756df0,#4d42c8);color:white;width:52px;height:52px;padding:12px;border-radius:17px;box-shadow:0 7px 17px -5px #4c41c766}
+h1{font-size:27px;line-height:1.35;margin:19px 0 7px;letter-spacing:-.02em}
+p,small{color:#626987;margin:0}
+small{display:block;font-size:13px;margin-top:17px;line-height:1.75}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;margin-top:13px;border-radius:99px;background:#e7f7f2;color:#087b6d;font-size:12px;font-weight:650}
+.badge i{width:6px;height:6px;border-radius:50%;background:currentColor}
+#message{font-weight:560;color:#aa4f22;margin-top:13px;min-height:0}
+#message:empty{display:none}
+#waitBox{display:flex;align-items:center;gap:9px;margin-top:19px;color:#5147b6;font-size:13px;font-weight:600}
+.pulse{width:15px;height:15px;border-radius:50%;border:2px solid #d9d5ff;border-top-color:#5147b6;animation:spin .8s linear infinite}
+#needToken{margin-top:21px;padding:16px 17px;border-radius:16px;background:#f3f3fc;border:1px solid #e2e4f4}
+#needToken b{display:block;color:#282f58;font-size:14px;margin-bottom:4px}
+#needToken p{font-size:13px;line-height:1.8}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style></head>
+<body>
+<main><article>
+<svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v3"/></svg>
+<span class="badge"><i></i>仅本人使用</span>
+<h1>我的专属工作台</h1>
+<p id="intro">正在检查这台浏览器的专属凭证…</p>
+<div id="waitBox"><span class="pulse"></span><span>正在安全解锁，请稍候</span></div>
+<div id="needToken" hidden>
+ <b>请使用完整保存的专属网址</b>
+ <p>第一次打开需要带专属凭证的完整网址。成功进入后，这个浏览器会记住凭证，之后直接打开即可。请不要把专属网址转发给受邀者。</p>
+</div>
+<p id="message" role="status"></p>
+<small>这是管理员版本，包含授权管理入口。受邀使用请打开普通邀请入口并向管理员申请授权。清理网站数据或更换浏览器后，需要重新打开完整专属网址。</small>
+</article></main>
+<script src="./entry.js"></script>
+</body></html>
